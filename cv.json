@@ -1,3 +1,4 @@
+
 {
   "profile_image": "media/images/file_000000001680820b8695dfe57b372632.png",
   "moonshadow_image": "media/images/IMG_92640000-4021-458b-b14f-829fc915b829.jpg",
@@ -62,26 +63,25 @@
       "name": "Jana van der Linde",
       "vessel": "Moonshadow · Authentic Yacht Charters Fleet",
       "role": "Fleet Base Manager · Authentic Yacht Charters",
-      "contact": "+1 954 319 8005 · calendar@authenticyachtcharters.com",
-      "contactNote": "Authentic Yacht Charters office contact details"
+      "contact": "Email: calendar@authenticyachtcharters.com\nPhone: +1 954 319 8005"
     },
     {
       "name": "Eben Du Randt",
       "vessel": "M/Y Diam",
       "role": "First Mate",
-      "contact": "+27 82 898 4123 · eben.yachting@gmail.com"
+      "contact": "Email: eben.yachting@gmail.com\nPhone: +27 82 898 4123"
     },
     {
       "name": "John Schwarz",
       "vessel": "Primadonna",
       "role": "Yacht Owner",
-      "contact": "johnsct@gmail.com"
+      "contact": "Email: johnsct@gmail.com"
     },
     {
       "name": "Neree Cornuz",
       "vessel": "Primadonna",
       "role": "Captain",
-      "contact": "+39 333 822 8980 · primadonna.sailing@gmail.com"
+      "contact": "Email: primadonna.sailing@gmail.com\nPhone: +39 333 822 8980"
     }
   ],
   "reference_letters": [
