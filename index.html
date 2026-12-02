@@ -91,6 +91,9 @@ section[hidden]{display:none!important}
 .cv-reference-contacts .cv-ref-vessel{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
 .cv-reference-contacts .cv-ref-contact{border:0;padding-top:0;margin-top:8px;white-space:pre-line}
 .cv-reference-contacts .cv-ref-note{display:none}
+.cv-written-references{margin:0 0 22px;padding:18px 0 4px;border-top:1px solid rgba(198,173,112,.22)}
+.cv-written-references h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 5px;letter-spacing:.06em}
+.cv-written-references p{font-size:10px;line-height:1.7;color:#aaa49a;margin:0}
 .cv-reference-letters{display:grid;gap:18px}
 .cv-reference-letter{margin-top:0}
 .cv-reference-letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 18px;letter-spacing:.06em}
@@ -430,6 +433,10 @@ root.innerHTML=`<div class="cv-layout">
 <div class="cv-section">
 <h3>Professional References</h3>
 <div class="cv-reference-contacts cv-references">${contacts}</div>
+<div class="cv-written-references">
+<h4>Written References Below</h4>
+<p>Original reference letters are available upon request.</p>
+</div>
 <div class="cv-reference-letters">${letters}</div>
 </div>
 </div></div>`;
