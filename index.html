@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -194,8 +195,14 @@ function loadVideoSource(video){
 if(video.dataset.loaded==='true'||!video.dataset.src)return;
 video.dataset.loaded='true';
 video.src=video.dataset.src;
-delete video.dataset.src;
 video.load();
+}
+function unloadVideoSource(video){
+if(video.dataset.loaded!=='true')return;
+video.pause();
+video.removeAttribute('src');
+video.load();
+delete video.dataset.loaded;
 }
 function playMuted(video){
 video.muted=true;
@@ -206,84 +213,115 @@ if(video.paused){
 const p=video.play();
 if(p&&p.catch)p.catch(e=>{
 console.warn('Video playback unavailable:',e);
-if(e.name!=='AbortError')video.closest('.video-card,.lifestyle-item')?.classList.add('has-error');
+if(e.name!=='AbortError'){
+video.closest('.video-card,.lifestyle-item')?.classList.add('has-error');
+scheduleVideoRetry(video);
+}
 });
 }
+}
+function scheduleVideoRetry(video){
+if(video.dataset.active!=='true'||document.hidden||video.dataset.retryPending==='true')return;
+const card=video.closest('.video-card,.lifestyle-item');
+if(!card)return;
+const section=card.closest('section');
+if(!section||section.hidden)return;
+const rect=card.getBoundingClientRect();
+const vh=window.innerHeight||document.documentElement.clientHeight;
+if(rect.bottom<=0||rect.top>=vh)return;
+const attempt=Number(video.dataset.retryCount||0);
+const delay=Math.min(30000,2000*Math.pow(2,Math.min(attempt,4)));
+video.dataset.retryCount=String(attempt+1);
+video.dataset.retryPending='true';
+setTimeout(()=>{
+video.dataset.retryPending='false';
+if(video.dataset.active!=='true'||document.hidden||section.hidden)return;
+const now=card.getBoundingClientRect();
+if(now.bottom<=0||now.top>=vh)return;
+video.muted=true;
+video.defaultMuted=true;
+video.volume=0;
+video.src=video.dataset.src;
+video.load();
+const p=video.play();
+if(p&&p.catch)p.catch(e=>{
+console.warn('Video retry failed:',e);
+scheduleVideoRetry(video);
+});
+},delay);
 }
 function setVideoLoadingState(video,card){
-let loadTimer=null;
-
-function clearLoadTimer(){
-if(loadTimer!==null){
-clearTimeout(loadTimer);
-loadTimer=null;
+let watchdog=null;
+function clearWatchdog(){
+if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}
 }
-}
-
-function startLoadTimer(){
-clearLoadTimer();
-loadTimer=setTimeout(()=>{
-if(video.readyState<HTMLMediaElement.HAVE_CURRENT_DATA){
-card.classList.remove('is-loading');
+function startWatchdog(){
+clearWatchdog();
+watchdog=setTimeout(()=>{
+if(video.dataset.active==='true'&&video.readyState<HTMLMediaElement.HAVE_FUTURE_DATA){
 card.classList.add('has-error');
-console.warn('Video loading timed out:',video.currentSrc||video.dataset.src);
+scheduleVideoRetry(video);
 }
-},20000);
+},12000);
 }
-
 card.classList.add('is-loading');
-
-video.addEventListener('loadstart',startLoadTimer);
-video.addEventListener('stalled',startLoadTimer);
-
-video.addEventListener('loadeddata',()=>{
-clearLoadTimer();
-card.classList.remove('is-loading','has-error');
-});
-
+video.addEventListener('loadstart',startWatchdog);
+video.addEventListener('waiting',startWatchdog);
+video.addEventListener('stalled',startWatchdog);
+video.addEventListener('loadeddata',()=>card.classList.remove('is-loading','has-error'));
 video.addEventListener('playing',()=>{
-clearLoadTimer();
+clearWatchdog();
 card.classList.remove('is-loading','has-error');
+video.dataset.retryCount='0';
+video.dataset.retryPending='false';
 });
-
-video.addEventListener('canplay',()=>{
-clearLoadTimer();
-card.classList.remove('is-loading','has-error');
-});
-
+video.addEventListener('canplay',()=>card.classList.remove('is-loading','has-error'));
 video.addEventListener('error',()=>{
-clearLoadTimer();
+clearWatchdog();
 card.classList.remove('is-loading');
 card.classList.add('has-error');
 console.error('Video file failed:',video.currentSrc||video.dataset.src,video.error);
+scheduleVideoRetry(video);
 });
-
-video.addEventListener('abort',clearLoadTimer);
+video.addEventListener('abort',clearWatchdog);
 }
 function chooseVisibleVideo(selector,sectionId,current,setCurrent){
 const section=document.getElementById(sectionId);
+const videos=[...document.querySelectorAll(selector)];
 if(!section||section.hidden){
-document.querySelectorAll(selector).forEach(v=>v.pause());
+videos.forEach(v=>{
+v.dataset.active='false';
+if(!v.paused)v.pause();
+unloadVideoSource(v);
+});
 setCurrent(null);
 return;
 }
-const videos=[...document.querySelectorAll(selector)];
 const vh=window.innerHeight||document.documentElement.clientHeight;
 let best=null,bestRatio=0;
 videos.forEach(v=>{
 const r=v.getBoundingClientRect();
-const near=r.bottom>-vh*.75&&r.top<vh*1.75;
-if(near)loadVideoSource(v);
 const visible=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
 const ratio=r.height?visible/r.height:0;
 if(ratio>bestRatio){best=v;bestRatio=ratio;}
 });
 if(best&&bestRatio>=.18){
-videos.forEach(v=>{if(v!==best&&!v.paused)v.pause()});
+videos.forEach(v=>{
+if(v!==best){
+v.dataset.active='false';
+if(!v.paused)v.pause();
+unloadVideoSource(v);
+}
+});
+best.dataset.active='true';
 if(best!==current)setCurrent(best);
 playMuted(best);
 }else{
-videos.forEach(v=>{if(!v.paused)v.pause()});
+videos.forEach(v=>{
+v.dataset.active='false';
+if(!v.paused)v.pause();
+unloadVideoSource(v);
+});
 setCurrent(null);
 }
 }
