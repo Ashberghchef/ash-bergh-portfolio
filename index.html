@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -92,11 +91,11 @@ section[hidden]{display:none!important}
 .cv-reference-contacts .cv-ref-contact{border:0;padding-top:0;margin-top:8px;white-space:pre-line}
 .cv-reference-contacts .cv-ref-note{display:none}
 .cv-written-references{margin:0 0 22px;padding:18px 0 4px;border-top:1px solid rgba(198,173,112,.22)}
-.cv-written-references h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 5px;letter-spacing:.06em}
+.cv-written-references h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:#c6ad70;margin:0 0 5px;letter-spacing:.06em}
 .cv-written-references p{font-size:10px;line-height:1.7;color:#aaa49a;margin:0}
 .cv-reference-letters{display:grid;gap:18px}
 .cv-reference-letter{margin-top:0}
-.cv-reference-letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 18px;letter-spacing:.06em}
+.cv-reference-letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:#c6ad70;margin:0 0 18px;letter-spacing:.06em}
 .cv-reference-letter .letter-signatories{display:block;margin-top:22px}
 .cv-reference-letter .letter-signatories span{display:block;margin-top:3px}
 footer{text-align:center;padding:38px 20px 50px;border-top:1px solid #282722;color:#8e887e;font-size:9px;letter-spacing:.35em}
@@ -212,18 +211,54 @@ if(e.name!=='AbortError')video.closest('.video-card,.lifestyle-item')?.classList
 }
 }
 function setVideoLoadingState(video,card){
+let loadTimer=null;
+
+function clearLoadTimer(){
+if(loadTimer!==null){
+clearTimeout(loadTimer);
+loadTimer=null;
+}
+}
+
+function startLoadTimer(){
+clearLoadTimer();
+loadTimer=setTimeout(()=>{
+if(video.readyState<HTMLMediaElement.HAVE_CURRENT_DATA){
+card.classList.remove('is-loading');
+card.classList.add('has-error');
+console.warn('Video loading timed out:',video.currentSrc||video.dataset.src);
+}
+},20000);
+}
+
 card.classList.add('is-loading');
-video.addEventListener('playing',()=>{
+
+video.addEventListener('loadstart',startLoadTimer);
+video.addEventListener('stalled',startLoadTimer);
+
+video.addEventListener('loadeddata',()=>{
+clearLoadTimer();
 card.classList.remove('is-loading','has-error');
 });
+
+video.addEventListener('playing',()=>{
+clearLoadTimer();
+card.classList.remove('is-loading','has-error');
+});
+
 video.addEventListener('canplay',()=>{
-card.classList.remove('is-loading');
-},{once:true});
+clearLoadTimer();
+card.classList.remove('is-loading','has-error');
+});
+
 video.addEventListener('error',()=>{
+clearLoadTimer();
 card.classList.remove('is-loading');
 card.classList.add('has-error');
 console.error('Video file failed:',video.currentSrc||video.dataset.src,video.error);
-},{once:true});
+});
+
+video.addEventListener('abort',clearLoadTimer);
 }
 function chooseVisibleVideo(selector,sectionId,current,setCurrent){
 const section=document.getElementById(sectionId);
