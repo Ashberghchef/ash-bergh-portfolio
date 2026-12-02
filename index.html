@@ -177,6 +177,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 let selectedVideo=null;
 let selectedLifestyleVideo=null;
 let videoUpdateQueued=false;
+let lifestyleUpdateQueued=false;
 
 function pauseAllVideos(){
 document.querySelectorAll('#video-grid video').forEach(v=>v.pause());
@@ -285,7 +286,7 @@ scheduleVideoRetry(video);
 });
 video.addEventListener('abort',clearWatchdog);
 }
-function chooseVisibleVideo(selector,sectionId,current,setCurrent){
+function chooseVisibleVideo(selector,sectionId,current,setCurrent,preloadAhead=2){
 const section=document.getElementById(sectionId);
 const videos=[...document.querySelectorAll(selector)];
 if(!section||section.hidden){
@@ -307,7 +308,7 @@ const ratio=r.height?visible/r.height:0;
 if(ratio>bestRatio){best=v;bestRatio=ratio;bestIndex=index;}
 });
 if(best&&bestRatio>=.18){
-const upcoming=new Set(videos.slice(bestIndex+1,bestIndex+3));
+const upcoming=new Set(videos.slice(bestIndex+1,bestIndex+1+preloadAhead));
 videos.forEach(v=>{
 if(v===best){
 v.dataset.active='true';
@@ -340,7 +341,15 @@ function updateSelectedVideo(){
 chooseVisibleVideo('#video-grid video','videos',selectedVideo,v=>selectedVideo=v);
 }
 function updateSelectedLifestyleVideo(){
-chooseVisibleVideo('#lifestyle-gallery video','behind',selectedLifestyleVideo,v=>selectedLifestyleVideo=v);
+chooseVisibleVideo('#lifestyle-gallery video','behind',selectedLifestyleVideo,v=>selectedLifestyleVideo=v,1);
+}
+function scheduleLifestyleVideoUpdate(){
+if(lifestyleUpdateQueued)return;
+lifestyleUpdateQueued=true;
+requestAnimationFrame(()=>{
+lifestyleUpdateQueued=false;
+updateSelectedLifestyleVideo();
+});
 }
 function scheduleVideoUpdate(){
 if(videoUpdateQueued)return;
@@ -348,7 +357,6 @@ videoUpdateQueued=true;
 requestAnimationFrame(()=>{
 videoUpdateQueued=false;
 updateSelectedVideo();
-updateSelectedLifestyleVideo();
 });
 }
 function showPanel(id){
@@ -361,7 +369,10 @@ const target=document.getElementById(id);
 const nav=document.querySelector('nav');
 const targetTop=target.getBoundingClientRect().top+window.scrollY-nav.offsetHeight;
 window.scrollTo({top:Math.max(0,targetTop),behavior:'instant'});
-requestAnimationFrame(()=>requestAnimationFrame(scheduleVideoUpdate));
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+scheduleVideoUpdate();
+scheduleLifestyleVideoUpdate();
+}));
 }
 links.forEach(a=>a.addEventListener('click',e=>{
 e.preventDefault();
@@ -414,6 +425,8 @@ const i=document.createElement('img');
 i.src=new URL(item.src.replace(/^\/+/,''),document.baseURI).href;
 i.alt=item.alt||'Lifestyle photograph';
 i.loading='lazy';
+i.decoding='async';
+i.fetchPriority='low';
 f.append(i);
 }
 g.append(f);
@@ -532,16 +545,23 @@ console.error(e);
 
 let scrollUpdateTimer=null;
 window.addEventListener('scroll',()=>{
+scheduleLifestyleVideoUpdate();
 if(scrollUpdateTimer!==null)clearTimeout(scrollUpdateTimer);
 scrollUpdateTimer=setTimeout(()=>{
 scrollUpdateTimer=null;
 scheduleVideoUpdate();
 },260);
 },{passive:true});
-window.addEventListener('resize',scheduleVideoUpdate,{passive:true});
+window.addEventListener('resize',()=>{
+scheduleVideoUpdate();
+scheduleLifestyleVideoUpdate();
+},{passive:true});
 document.addEventListener('visibilitychange',()=>{
 if(document.hidden){pauseAllVideos();pauseAllLifestyleVideos();}
-else scheduleVideoUpdate();
+else{
+scheduleVideoUpdate();
+scheduleLifestyleVideoUpdate();
+}
 });
 
 loadLifestyleGallery();
