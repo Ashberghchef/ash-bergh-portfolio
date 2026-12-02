@@ -293,27 +293,37 @@ videos.forEach(v=>{
 v.dataset.active='false';
 if(!v.paused)v.pause();
 unloadVideoSource(v);
+v.preload='none';
 });
 setCurrent(null);
 return;
 }
 const vh=window.innerHeight||document.documentElement.clientHeight;
-let best=null,bestRatio=0;
-videos.forEach(v=>{
+let best=null,bestRatio=0,bestIndex=-1;
+videos.forEach((v,index)=>{
 const r=v.getBoundingClientRect();
 const visible=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
 const ratio=r.height?visible/r.height:0;
-if(ratio>bestRatio){best=v;bestRatio=ratio;}
+if(ratio>bestRatio){best=v;bestRatio=ratio;bestIndex=index;}
 });
 if(best&&bestRatio>=.18){
+const upcoming=new Set(videos.slice(bestIndex+1,bestIndex+3));
 videos.forEach(v=>{
-if(v!==best){
+if(v===best){
+v.dataset.active='true';
+}else{
 v.dataset.active='false';
 if(!v.paused)v.pause();
+if(upcoming.has(v)){
+v.preload='auto';
+loadVideoSource(v);
+}else{
 unloadVideoSource(v);
+v.preload='none';
+}
 }
 });
-best.dataset.active='true';
+best.preload='auto';
 if(best!==current)setCurrent(best);
 playMuted(best);
 }else{
@@ -321,6 +331,7 @@ videos.forEach(v=>{
 v.dataset.active='false';
 if(!v.paused)v.pause();
 unloadVideoSource(v);
+v.preload='none';
 });
 setCurrent(null);
 }
