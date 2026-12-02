@@ -1,4 +1,3 @@
-
 {
   "profile_image": "media/images/file_000000001680820b8695dfe57b372632.png",
   "moonshadow_image": "media/images/IMG_92640000-4021-458b-b14f-829fc915b829.jpg",
@@ -60,14 +59,81 @@
   ],
   "references": [
     {
+      "name": "Jana van der Linde",
+      "vessel": "Moonshadow",
+      "role": "Fleet Base Manager · Authentic Yacht Charters",
+      "contact": "calendar@authenticyachtcharters.com · +1 954 319 8005",
+      "contactNote": "Authentic Yacht Charters office contact details"
+    },
+    {
+      "name": "Eben Du Randt",
+      "vessel": "M/Y Diam",
+      "role": "First Mate",
+      "contact": "+27 82 898 4123"
+    },
+    {
       "name": "John Schwarz",
+      "vessel": "Primadonna",
       "role": "Yacht Owner",
       "contact": "johnsct@gmail.com"
     },
     {
       "name": "Neree Cornuz",
+      "vessel": "Primadonna",
       "role": "Captain",
       "contact": "+39 333 822 8980 · primadonna.sailing@gmail.com"
+    }
+  ],
+  "reference_letters": [
+    {
+      "vessel": "Moonshadow · Authentic Yacht Charters",
+      "date": "26 NOVEMBER 2026",
+      "greeting": "To whom it may concern,",
+      "paragraphs": [
+        "This letter serves as a reference for Ashleigh Bergh, who was employed by Authentic Yacht Charters from 1 March 2026 until 12 September 2026.",
+        "Ashleigh is a talented chef with excellent culinary skills and a real passion for food. Throughout her time with us, she consistently prepared delicious, well-presented meals and delivered a high standard of cuisine for our charter guests. Her creativity, versatility, and ability to cater to different tastes made her a valued asset to our charter operation.",
+        "Although our official season ended on 15 August, Ashleigh kindly remained with us until 12 September to complete additional charters.",
+        "We would gladly recommend Ashleigh for any future chef position and wish her every success in her culinary career."
+      ],
+      "signoff": "Kind regards,",
+      "signatories": [
+        "Management",
+        "Authentic Yacht Charters",
+        "Jana van der Linde · Fleet Base Manager"
+      ]
+    },
+    {
+      "vessel": "M/Y Diam · 2025",
+      "greeting": "Dear Hiring Manager,",
+      "paragraphs": [
+        "Chef Ash Bergh held the position of sole chef aboard M/Y Diam for the whole season of 2025. Her duties included cooking for guests and crew, adapting to many different individual preferences, whether carnivore or kosher, as well as last-minute changes, extra guests and dinner parties. She maintained silver-service standards to the owners' liking while provisioning around extremely specific requests. Breakfast was generally to order, lunch was usually two courses and dinner was always three to four courses. She consistently produced excellent meals despite the demanding nature of the job and received a standing ovation from a particularly demanding primary guest.",
+        "She did an excellent job at bringing organisation to the galley, which had never previously had a working system. Everything was labelled, coordinated and always immaculately clean. The galley still benefits from the system she introduced. She was a team player and always did what she needed to do, while also being willing to help wherever she could. The crew supported one another, which created a positive sense of camaraderie. She took pride in feeding the crew very well; her crew food was absolutely delicious. We also appreciated that she didn't drink and that she brought a healthy, mature influence to the crew culture and activities off duty.",
+        "We enjoyed working with her, and several crew members have maintained a friendship with her since her departure, as we were sad to see her go.",
+        "I would happily work with her again or recommend her to others."
+      ],
+      "signoff": "Sincerely,",
+      "signatories": [
+        "Eben Du Randt",
+        "First Mate · M/Y Diam"
+      ]
+    },
+    {
+      "vessel": "Primadonna · 2024",
+      "date": "8 MARCH 2025",
+      "greeting": "To whom it may concern,",
+      "paragraphs": [
+        "Ms Ashleigh Bergh held the position of stewardess/chef aboard our sailing yacht for the 2024 sailing season.",
+        "She provided support for up to 7 guests and 3 crew. Her responsibilities included provisioning, preparing and serving meals, and keeping the interior of the yacht clean and tidy.",
+        "She was at all times professional, friendly, reliable and trustworthy.",
+        "Her meals were innovative, prepared with great care and attention to the individual guest preferences.",
+        "She was prudent with her provisioning, and managed to stay within her budget.",
+        "In my opinion, her services ranked at the top of her class. I highly recommend her for a similar position."
+      ],
+      "signoff": "Sincerely,",
+      "signatories": [
+        "John Schwarz",
+        "Owner · Primadonna, Mylius 80"
+      ]
     }
   ]
 }
