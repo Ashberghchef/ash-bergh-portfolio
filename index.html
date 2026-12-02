@@ -519,7 +519,14 @@ console.error(e);
 }
 }
 
-window.addEventListener('scroll',scheduleVideoUpdate,{passive:true});
+let scrollUpdateTimer=null;
+window.addEventListener('scroll',()=>{
+if(scrollUpdateTimer!==null)clearTimeout(scrollUpdateTimer);
+scrollUpdateTimer=setTimeout(()=>{
+scrollUpdateTimer=null;
+scheduleVideoUpdate();
+},260);
+},{passive:true});
 window.addEventListener('resize',scheduleVideoUpdate,{passive:true});
 document.addEventListener('visibilitychange',()=>{
 if(document.hidden){pauseAllVideos();pauseAllLifestyleVideos();}
