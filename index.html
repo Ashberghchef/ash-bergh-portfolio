@@ -205,11 +205,10 @@ video.removeAttribute('src');
 video.load();
 delete video.dataset.loaded;
 }
-function playMuted(video){
+function startMutedPlayback(video){
 video.muted=true;
 video.defaultMuted=true;
 video.volume=0;
-loadVideoSource(video);
 if(video.paused){
 const p=video.play();
 if(p&&p.catch)p.catch(e=>{
@@ -220,6 +219,30 @@ scheduleVideoRetry(video);
 }
 });
 }
+}
+function playMuted(video){
+video.muted=true;
+video.defaultMuted=true;
+video.volume=0;
+loadVideoSource(video);
+
+const section=video.closest('section');
+if(video.dataset.waitForInitialBuffer==='true'&&video.dataset.initialBufferReady!=='true'){
+if(video.dataset.waitingForInitialBuffer==='true')return;
+if(video.readyState<HTMLMediaElement.HAVE_FUTURE_DATA){
+video.dataset.waitingForInitialBuffer='true';
+video.addEventListener('canplay',()=>{
+video.dataset.waitingForInitialBuffer='false';
+video.dataset.initialBufferReady='true';
+if(video.dataset.active==='true'&&section&&!section.hidden){
+startMutedPlayback(video);
+}
+},{once:true});
+return;
+}
+video.dataset.initialBufferReady='true';
+}
+startMutedPlayback(video);
 }
 function scheduleVideoRetry(video){
 if(video.dataset.active!=='true'||document.hidden||video.dataset.retryPending==='true')return;
@@ -419,6 +442,7 @@ const v=document.createElement('video');
 const src=new URL(item.src.replace(/^\/+/,''),document.baseURI).href;
 const poster=item.thumbnail?new URL(item.thumbnail.replace(/^\/+/,''),document.baseURI).href:'';
 configureVideo(v,f,src,poster,()=>selectedLifestyleVideo);
+if(!g.querySelector('video'))v.dataset.waitForInitialBuffer='true';
 f.append(v);
 }else{
 const i=document.createElement('img');
@@ -470,6 +494,7 @@ const video=document.createElement('video');
 const src=new URL(item.video_url.replace(/^\/+/,''),document.baseURI).href;
 const poster=item.thumbnail?new URL(item.thumbnail.replace(/^\/+/,''),document.baseURI).href:'';
 configureVideo(video,card,src,poster,()=>selectedVideo);
+if(!grid.querySelector('video'))video.dataset.waitForInitialBuffer='true';
 const label=document.createElement('div');
 label.className='video-label';
 label.textContent=item.title||'';
