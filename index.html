@@ -85,6 +85,16 @@ section[hidden]{display:none!important}
 .cv-reference-letter .letter-signoff{margin:24px 0 0}
 .cv-reference-letter .letter-name{display:block;font:400 25px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-top:3px}
 .cv-reference-letter .letter-role{display:block;font-size:9px;letter-spacing:.1em;color:#aaa49a;margin-top:2px}
+.cv-reference-contacts{margin:0 0 30px}
+.cv-reference-contacts .cv-ref{min-height:125px}
+.cv-reference-contacts .cv-ref-vessel{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.cv-reference-contacts .cv-ref-contact{border:0;padding-top:0;margin-top:8px}
+.cv-reference-contacts .cv-ref-note{font-size:9px;line-height:1.6;color:#aaa49a;margin:7px 0 0}
+.cv-reference-letters{display:grid;gap:18px}
+.cv-reference-letter{margin-top:0}
+.cv-reference-letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 18px;letter-spacing:.06em}
+.cv-reference-letter .letter-signatories{display:block;margin-top:22px}
+.cv-reference-letter .letter-signatories span{display:block;margin-top:3px}
 footer{text-align:center;padding:38px 20px 50px;border-top:1px solid #282722;color:#8e887e;font-size:9px;letter-spacing:.35em}
 @media(max-width:700px){
 header{height:64px;padding:10px 20px}
@@ -388,37 +398,41 @@ async function loadCV(){
 const root=document.getElementById('cv-content');
 try{
 const d=await loadJSON('cv.json');
-const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const side=(title,items)=>`<div class="cv-side-group"><h3>${esc(title)}</h3>${items.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const side=(title,items)=>`<div class="cv-side-group"><h3>${esc(title)}</h3>${(items||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
 const boat=(v,idx)=>{
 const photo=[d.moonshadow_image,d.diam_image,d.primadonna_image][idx]||v.image||'';
 const label=String(v.name||'Yacht').split('·').pop().trim().toUpperCase();
 return `<article class="cv-entry"><div class="cv-boat-frame"><img src="${esc(photo)}" alt="${esc(v.name)}" onerror="this.style.display='none'"><span>${esc(label)} PHOTO</span></div><div><span class="cv-date">${esc(v.date)}</span><h4>${esc(v.name)}</h4><p>${esc(v.description)}</p></div></article>`;
 };
 const entry=v=>`<article class="cv-entry no-photo"><div><span class="cv-date">${esc(v.date)}</span><h4>${esc(v.name)}</h4><p>${esc(v.description)}</p></div></article>`;
-const emailOnly=value=>{
-const match=String(value||'').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-return match?match[0]:'';
-};
+const contacts=(d.references||[]).map(r=>`
+<div class="cv-ref">
+<p class="cv-ref-vessel">${esc(r.vessel)}</p>
+<strong>${esc(r.name)}</strong>
+<p class="cv-ref-role">${esc(r.role)}</p>
+<p class="cv-ref-contact">${esc(r.contact)}</p>
+${r.contactNote?`<p class="cv-ref-note">${esc(r.contactNote)}</p>`:''}
+</div>`).join('');
+const letters=(d.reference_letters||[]).map(r=>`
+<article class="cv-reference-letter">
+<h4>${esc(r.vessel)}</h4>
+${r.date?`<p class="letter-date">${esc(r.date)}</p>`:''}
+${r.greeting?`<p class="letter-greeting">${esc(r.greeting)}</p>`:''}
+${(r.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
+${r.signoff||r.signatories?.length?`<p class="letter-signoff">${esc(r.signoff)}<span class="letter-signatories">${(r.signatories||[]).map(name=>`<span>${esc(name)}</span>`).join('')}</span></p>`:''}
+</article>`).join('');
 root.innerHTML=`<div class="cv-layout">
 <aside class="cv-sidebar">${side('Contact',d.contact)}${side('Paperwork',d.paperwork)}${side('Personal',d.personal)}</aside>
 <div class="cv-main">
-<div class="cv-section"><h3>Yachting Experience</h3>${d.yachting.map(boat).join('')}</div>
-<div class="cv-section"><h3>Beyond the Yachts</h3>${d.land_based.map(entry).join('')}</div>
-<div class="cv-section"><h3>Professional References</h3>
-<div class="cv-references">${d.references.map(r=>`<div class="cv-ref"><strong>${esc(r.name)}</strong><p class="cv-ref-role">${esc(r.role)}</p><p class="cv-ref-contact">${esc(emailOnly(r.contact))}</p></div>`).join('')}</div>
-<div class="cv-reference-letter">
-<p class="letter-date">8 MARCH 2025</p>
-<p class="letter-greeting">To whom it may concern,</p>
-<p>Ms Ashleigh Bergh held the position of stewardess/chef aboard our sailing yacht for the 2024 sailing season.</p>
-<p>She provided support for up to 7 guests and 3 crew. Her responsibilities included provisioning, preparing and serving meals, and keeping the interior of the yacht clean and tidy.</p>
-<p>She was at all times professional, friendly, reliable and trustworthy.</p>
-<p>Her meals were innovative, prepared with great care and attention to the individual guest preferences.</p>
-<p>She was prudent with her provisioning, and managed to stay within her budget.</p>
-<p>In my opinion, her services ranked at the top of her class. I highly recommend her for a similar position.</p>
-<p class="letter-signoff">Sincerely,<span class="letter-name">John Schwarz</span><span class="letter-role">Owner, Primadonna, Mylius 80</span></p>
+<div class="cv-section"><h3>Yachting Experience</h3>${(d.yachting||[]).map(boat).join('')}</div>
+<div class="cv-section"><h3>Beyond the Yachts</h3>${(d.land_based||[]).map(entry).join('')}</div>
+<div class="cv-section">
+<h3>Professional References</h3>
+<div class="cv-reference-contacts cv-references">${contacts}</div>
+<div class="cv-reference-letters">${letters}</div>
 </div>
-</div></div></div>`;
+</div></div>`;
 }catch(e){
 root.innerHTML='<p class="gallery-message">CV details could not be loaded. Please check cv.json.</p>';
 console.error(e);
