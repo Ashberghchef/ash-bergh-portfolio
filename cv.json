@@ -61,15 +61,15 @@
   "references": [
     {
       "name": "Jana van der Linde",
-      "vessel": "Moonshadow · Authentic Yacht Charters Fleet",
+      "vessel": "Moonshadow",
       "role": "Fleet Base Manager · Authentic Yacht Charters",
-      "contact": "Email: calendar@authenticyachtcharters.com\nPhone: +1 954 319 8005"
+      "contact": "Phone: +1 954 319 8005\nEmail: calendar@authenticyachtcharters.com"
     },
     {
       "name": "Eben Du Randt",
       "vessel": "M/Y Diam",
       "role": "First Mate",
-      "contact": "Email: eben.yachting@gmail.com\nPhone: +27 82 898 4123"
+      "contact": "Phone: +27 82 898 4123\nEmail: eben.yachting@gmail.com"
     },
     {
       "name": "John Schwarz",
@@ -81,7 +81,7 @@
       "name": "Neree Cornuz",
       "vessel": "Primadonna",
       "role": "Captain",
-      "contact": "Email: primadonna.sailing@gmail.com\nPhone: +39 333 822 8980"
+      "contact": "Phone: +39 333 822 8980\nEmail: primadonna.sailing@gmail.com"
     }
   ],
   "reference_letters": [
