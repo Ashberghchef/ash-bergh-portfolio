@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -88,8 +89,8 @@ section[hidden]{display:none!important}
 .cv-reference-contacts{margin:0 0 30px}
 .cv-reference-contacts .cv-ref{min-height:125px}
 .cv-reference-contacts .cv-ref-vessel{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
-.cv-reference-contacts .cv-ref-contact{border:0;padding-top:0;margin-top:8px}
-.cv-reference-contacts .cv-ref-note{font-size:9px;line-height:1.6;color:#aaa49a;margin:7px 0 0}
+.cv-reference-contacts .cv-ref-contact{border:0;padding-top:0;margin-top:8px;white-space:pre-line}
+.cv-reference-contacts .cv-ref-note{display:none}
 .cv-reference-letters{display:grid;gap:18px}
 .cv-reference-letter{margin-top:0}
 .cv-reference-letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 18px;letter-spacing:.06em}
@@ -411,8 +412,7 @@ const contacts=(d.references||[]).map(r=>`
 <p class="cv-ref-vessel">${esc(r.vessel)}</p>
 <strong>${esc(r.name)}</strong>
 <p class="cv-ref-role">${esc(r.role)}</p>
-<p class="cv-ref-contact">${esc(r.contact)}</p>
-${r.contactNote?`<p class="cv-ref-note">${esc(r.contactNote)}</p>`:''}
+<p class="cv-ref-contact">${esc(r.contact).replace(/\n/g,'<br>')}</p>
 </div>`).join('');
 const letters=(d.reference_letters||[]).map(r=>`
 <article class="cv-reference-letter">
