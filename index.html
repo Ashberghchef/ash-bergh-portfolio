@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -20,7 +21,6 @@ header{height:76px;background:#080909;display:flex;align-items:center;padding:12
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72) 100%)}
 .hero-copy{position:relative;z-index:1;padding:0 clamp(28px,8.3vw,120px) 78px}
 .kicker{color:var(--gold);letter-spacing:.28em;font-size:clamp(8px,1.15vw,12px);white-space:nowrap;text-transform:uppercase;margin:0 0 10px}
-.kicker-secondary{color:var(--gold);letter-spacing:.28em;font-size:clamp(8px,1.15vw,12px);font-weight:400;white-space:nowrap;text-transform:uppercase;margin:0 0 20px}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:300;line-height:.9;margin:0}
 .experience-line{font-size:clamp(11px,1.25vw,14px);letter-spacing:.1em;font-weight:400;margin:22px 0 0;line-height:1.8;max-width:1000px}
 nav{height:70px;position:sticky;top:0;z-index:5;background:rgba(8,9,9,.97);backdrop-filter:blur(10px);border-bottom:1px solid #292824;display:flex;justify-content:center;align-items:center;gap:clamp(5px,1vw,12px);padding:18px clamp(10px,3vw,24px)}
@@ -48,14 +48,6 @@ section[hidden]{display:none!important}
 .bts-grid .stack{display:grid;gap:24px}
 .bts-grid .stack img{height:calc(50% - 12px);min-height:138px}
 .bio-copy{max-width:850px;color:#d0cbc1;font-size:13px;line-height:1.95;white-space:pre-line}
-.cv-intro{margin:0 0 32px;padding:25px 28px;background:#111313;border-left:2px solid var(--gold);color:#d0cbc1;font-size:12px;line-height:1.95}
-.cv-deck-note{display:flex;align-items:center;justify-content:center;gap:18px;margin:-18px 0 30px;color:var(--gold);font-size:clamp(11px,1.25vw,14px);font-weight:500;letter-spacing:.2em;line-height:1.7;text-align:center;text-transform:uppercase}
-.cv-deck-note:before,.cv-deck-note:after{content:"↓↓";font-size:22px;font-weight:400;letter-spacing:-.12em;line-height:1;white-space:nowrap}
-.cv-deck-note:before{margin-right:2px}
-.cv-deck-note:after{margin-left:2px}
-.cv-intro p{margin:0 0 13px}
-.cv-intro p:last-child{margin-bottom:0}
-.cv-intro h3{font:300 25px "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;color:var(--gold);margin:0 0 15px}
 .cv-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:38px;border:1px solid rgba(198,173,112,.25);background:#0d0f0f}
 .cv-sidebar{background:#171817;padding:30px 24px;color:#eae5dc}
 .cv-side-group{padding:0 0 21px}
@@ -104,7 +96,7 @@ header{height:64px;padding:10px 20px}
 .brand{font-size:17px;letter-spacing:.2em}
 .hero{height:calc(100svh - 122px);min-height:390px}
 .hero-copy{padding-bottom:58px}
-.hero-copy .kicker,.hero-copy .kicker-secondary{letter-spacing:.12em;font-size:clamp(10px,1.55vw,15px)}
+.hero-copy .kicker{letter-spacing:.12em;font-size:clamp(10px,1.55vw,15px)}
 nav{height:58px;gap:5px;padding:9px 10px}
 nav a{font-size:clamp(8px,2.5vw,10px);letter-spacing:.08em;padding:10px 5px;flex:1 1 0;min-width:0}
 .gallery,.video-grid,.lifestyle-grid{grid-template-columns:1fr;gap:28px}
@@ -123,12 +115,8 @@ section{padding:55px 0}
 .cv-entry h4{font-size:11px}
 .cv-date{font-size:9px}
 .cv-section h3{font-size:26px}
-.cv-intro{padding:20px 18px;font-size:11px}
-.cv-intro h3{font-size:23px}
 .cv-references{grid-template-columns:1fr;gap:12px}
 .cv-ref{padding:17px}
-.cv-deck-note{gap:10px;font-size:10px;letter-spacing:.12em}
-.cv-deck-note:before,.cv-deck-note:after{font-size:19px}
 }
 </style>
 </head>
@@ -138,7 +126,6 @@ section{padding:55px 0}
 <img id="hero-image" src="media/images/file_000000001680820b8695dfe57b372632.png" alt="Ash Bergh">
 <div class="hero-copy">
 <p class="kicker">Private Chef · Yacht Specialist</p>
-<p class="kicker-secondary">Aspiring Deckhand</p>
 <h1>Ash Bergh</h1>
 <p class="experience-line">Professional experience across UHNW private programmes, charter programmes, motor yachts, monohull and multihull sailing yachts, households, events and restaurant environments.</p>
 </div>
@@ -152,16 +139,7 @@ section{padding:55px 0}
 <section id="behind" hidden><h2 class="section-title">Moments</h2><div class="lifestyle-grid" id="lifestyle-gallery"><p class="gallery-message">Loading lifestyle photographs and videos...</p></div></section>
 <section id="cv" hidden>
 <h2 class="section-title">Curriculum Vitae</h2>
-<p class="cv-deck-note">Deck Aspirations on This Page · Please Scroll Down</p>
 <div id="cv-content"><p class="gallery-message">Loading CV...</p></div>
-<div class="cv-intro">
-<h3>Deck Aspirations</h3>
-<p>After several seasons in yachting and falling in love with life at sea, I’ve found myself increasingly drawn towards the deck. Having become competent in both the galley and interior, I’d like to broaden my knowledge and experience, filling in the gaps and developing a more complete understanding of what it takes to run a yacht.</p>
-<p>I’ve always enjoyed being part of the wider rhythm of life on board, and I love the idea of becoming someone who can turn their hand to just about anything on a yacht. Ultimately, I’d like the sea to remain a permanent fixture in my life, whether through my work or, one day, sailing a boat of my own.</p>
-<p>I see this as the beginning of a new chapter, with the longer-term ambition of working towards becoming a captain. For now, I’m looking forward to learning the ropes, getting stuck in and discovering another side of an industry that has already given me so much.</p>
-<p>My practical deck experience includes watchkeeping during long passages and anchor watches, applying navigation rules and collision avoidance procedures, including passing arrangements, right-of-way responsibilities and interpreting navigation lights at night. I have assisted with handling fenders, docking, anchoring and mooring balls, and am comfortable operating and driving tenders, holding the appropriate licence, as well as deck maintenance such as washdowns, teak sanding and caulk trimmimg. My interior experience has familiarized me with standards that naturally carry over to exterior upkeep. I have also been involved in guest logistics, reporting defects, logging some maintenance and bookkeeping. My exposure to vessel engineering includes clearing AC filters and monitoring generators and battery loads, water levels and adjusting input and output respectively. I have a particular interest in engineering and would like my next step to include gaining practical experience in generator servicing and basic plumbing.</p>
-<p>I still remain open to enquiries for select chef positions, including charters, rotational roles and quality private yacht or household positions, alongside opportunities to further develop my deck experience. In terms of permanent deck positions, I am interested in junior deckhand roles, while for shorter-term opportunities I would consider delivery crew, regatta support and winter positions. I would also welcome occasional daywork and short-term or relief contracts, where these can be accommodated around existing commitments. Likewise, should I secure a permanent position in either department, I would remain open to gaining experience in the other during periods of leave or time off. This could include taking on short-term private chef work alongside a permanent deck role, or gaining short-term deck experience during rotational leave from a chef position, where possible, always with my primary commitments and responsibilities taking precedence.</p>
-</div>
 </section>
 <section id="bio" hidden><h2 class="section-title">Bio</h2><div class="bio-copy" id="bio-copy">Loading biography...</div></section>
 </main>
