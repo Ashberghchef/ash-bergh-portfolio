@@ -9,13 +9,13 @@
     "type": "video",
     "src": "media/images/VID-20250816-WA0042.mp4",
     "title": "Lifestyle video",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
     "src": "media/images/20240423_123715.jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "video",
@@ -105,13 +105,13 @@
     "type": "video",
     "src": "media/images/20240814_173458_1_1.mp4",
     "title": "Lifestyle video",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
     "src": "media/images/IMG-20250512-WA0028(1).jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "video",
@@ -135,7 +135,7 @@
     "type": "image",
     "src": "media/images/20250520_172235.jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "video",
@@ -195,7 +195,7 @@
     "type": "image",
     "src": "media/images/IMG-20260602-WA0017(1).jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
