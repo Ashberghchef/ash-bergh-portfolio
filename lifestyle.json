@@ -1,3 +1,4 @@
+
 [
   {
     "type": "video",
@@ -27,7 +28,7 @@
     "type": "image",
     "src": "media/images/20240422_125227.jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
@@ -39,7 +40,7 @@
     "type": "image",
     "src": "media/images/IMG-20260329-WA0001.jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
